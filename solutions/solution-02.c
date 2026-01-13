@@ -70,7 +70,7 @@ char *find_nodes_with_no_parents(struct HasseNode **node_array, int size) {
 }
 
 
-
+/*
 int calc_max_height(struct HasseNode **node_array, int size, struct HasseNode *node) {
 	if (strlen(node->nexts) == 0) {
 		return 0;
@@ -114,17 +114,19 @@ char find_min_node(struct HasseNode **node_array, int size, char *candidates_lis
 	if (heights != NULL) {
 		for (unsigned int i = 0; i < strlen(candidates_list); i++) {
 			struct HasseNode *current_candidate = find_node_by_name(node_array, size, candidates_list[i]);
-			heights[i] = calc_max_height(node_array, size, current_candidate);
+			heights[i] = calc_max_height(node_array, size, current_candidate) + 1;
 		}
 		int max_height = max(heights, strlen(candidates_list));
 		char output;
 		int counter = 0;
 		for (unsigned int i = 0; i < strlen(candidates_list); i++) {
+			fprintf(stdout, "heights : %d\n", heights[i]); //!!!
 			if (heights[i] == max_height) {
 				output = candidates_list[i];
 				counter++;
 			}
 		}
+		fprintf(stdout, "heights : %d\n", max_height); //!!!
 		if (counter == 1) {
 			return output;
 		}
@@ -139,12 +141,13 @@ char find_max_node(struct HasseNode **node_array, int size, char *candidates_lis
 	if (depths != NULL) {
 		for (unsigned int i = 0; i < strlen(candidates_list); i++) {
 			struct HasseNode *current_candidate = find_node_by_name(node_array, size, candidates_list[i]);
-			depths[i] = calc_max_depth(node_array, size, current_candidate);
+			depths[i] = calc_max_depth(node_array, size, current_candidate) + 1;
 		}
 		int max_depth = max(depths, strlen(candidates_list));
 		char output;
 		int counter = 0;
 		for (unsigned int i = 0; i < strlen(candidates_list); i++) {
+			fprintf(stdout, "depths : %d\n", depths[i]); //!!!
 			if (depths[i] == max_depth) {
 				output = candidates_list[i];
 				counter++;
@@ -157,7 +160,7 @@ char find_max_node(struct HasseNode **node_array, int size, char *candidates_lis
 		fprintf(stderr, "calloc failed :(");
 	}
 	return '0';
-}
+}*/
 
 void free_everything(struct HasseNode **node_array, int size) {
 	for (int i = 0; i < size; i++) {
@@ -215,6 +218,8 @@ int main() {
 		return 1;
 	}
 
+
+
 	for (int i = 0; i < node_count; i++) {
 		create_node(node_array, node_count, i);
 	}
@@ -229,8 +234,10 @@ int main() {
 
 	char *maxs = find_nodes_with_no_children(node_array, node_count);
 	char *mins = find_nodes_with_no_parents(node_array, node_count);
-	char min_node = find_min_node(node_array, node_count, mins);
-	char max_node = find_max_node(node_array, node_count, maxs);
+	//char min_node = find_min_node(node_array, node_count, mins);
+	//char max_node = find_max_node(node_array, node_count, maxs);
+	char min_node = (strlen(mins) == 1) ? mins[0] : '0';
+	char max_node = (strlen(maxs) == 1) ? maxs[0] : '0';
 	swap_sort_chars(mins);
 	swap_sort_chars(maxs);
 
