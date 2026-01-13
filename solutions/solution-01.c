@@ -64,6 +64,8 @@ void clean_array_of_pointers(struct Relation **array, int size) {
 	}
 }
 
+
+
 int main() {
 	char return_string[5] = "****";
 	int n, m;
