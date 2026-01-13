@@ -115,6 +115,8 @@ int append_char(char **str_ptr, char char_to_add) {
 	return 0;
 }
 
+
+
 int main() {
 	int node_count, edge_count;
 	scanf(" %d %d", &node_count, &edge_count);
