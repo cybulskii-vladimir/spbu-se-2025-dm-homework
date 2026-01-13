@@ -204,6 +204,8 @@ void swap_sort_chars(char *string) {
 	}
 }
 
+
+
 int main() {
 	int node_count, edge_count;
 	scanf(" %d %d", &node_count, &edge_count);
