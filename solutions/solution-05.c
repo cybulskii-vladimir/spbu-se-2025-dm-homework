@@ -24,6 +24,7 @@ void combine_k_length(char *string, int string_length, char *current_combination
 }
 
 
+
 int main() {
 	int string_size, k_len;
 	scanf(" %i %i", &string_size, &k_len);
