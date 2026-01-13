@@ -44,6 +44,8 @@ int next_permutation(char *string, int size, char *og_string) {
 	return 1;
 }
 
+
+
 int main() {
 	int string_size;
 	scanf(" %i", &string_size);
